@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints Platform</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Complaints Portal</div>
+        <div id="nav-links">
+            <button id="nav-login" class="btn-text">Login</button>
+            <button id="nav-register" class="btn-text">Register</button>
+            <button id="nav-logout" class="btn-text hidden">Logout</button>
+        </div>
+    </nav>
+
+    <div id="notification-area"></div>
+
+    <main>
+        <!-- Register Page -->
+        <section id="register-page" class="page hidden">
+            <div class="login-header">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="transparent"/>
+                    <rect x="2" y="2" width="8" height="8" fill="#A88FE3" transform="rotate(45 6 6)"/>
+                    <rect x="14" y="2" width="8" height="8" fill="#6941C6"/>
+                    <rect x="2" y="14" width="8" height="8" fill="#6941C6"/>
+                    <rect x="14" y="14" width="8" height="8" fill="#53389E"/>
+                </svg>
+                <span class="logo-text">Project Full Stack</span>
+            </div>
+            <div class="login-container">
+                <h2 class="login-title">Create an Account</h2>
+                <p class="login-subtitle">Please enter your details</p>
+                
+                <form id="register-step-1">
+                    <div class="login-input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="login-input-group">
+                        <label>Email address</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <button type="submit" class="btn-login" id="btn-send-otp">Send OTP</button>
+                </form>
+
+                <form id="register-step-2" class="hidden">
+                    <p class="info-text" style="color: #634ba2; margin-bottom: 1rem; text-align: left; font-size: 0.9rem; font-weight: 500;">An OTP has been sent to your email.</p>
+                    <div class="login-input-group">
+                        <label>Enter OTP</label>
+                        <input type="text" id="reg-otp" required>
+                    </div>
+                    <div class="login-input-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <div class="login-input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="reg-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn-login" id="btn-verify-register">Verify & Register</button>
+                </form>
+
+                <div class="login-footer">
+                    Already have an account? <a href="#" id="link-to-login">Sign in</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page hidden">
+            <div class="login-header">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="transparent"/>
+                    <rect x="2" y="2" width="8" height="8" fill="#A88FE3" transform="rotate(45 6 6)"/>
+                    <rect x="14" y="2" width="8" height="8" fill="#6941C6"/>
+                    <rect x="2" y="14" width="8" height="8" fill="#6941C6"/>
+                    <rect x="14" y="14" width="8" height="8" fill="#53389E"/>
+                </svg>
+                <span class="logo-text">Project Full Stack</span>
+            </div>
+            <div class="login-container">
+                <h2 class="login-title">Welcome back</h2>
+                <p class="login-subtitle">Please enter your details</p>
+                <form id="login-form">
+                    <div class="login-input-group">
+                        <label>Email address</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="login-input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Sign in</button>
+                </form>
+                <div class="login-footer">
+                    Don't have an account? <a href="#" id="link-to-register">Sign up</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Complaint Submission Page -->
+        <section id="submit-complaint-page" class="page hidden">
+            <div class="card wide">
+                <h2>Submit a Complaint</h2>
+                <button id="back-to-complaints" class="btn-secondary mb-4">← Back to My Complaints</button>
+                
+                <form id="complaint-form-step-1">
+                    <div class="input-group">
+                        <label>Please describe your complaint in detail</label>
+                        <textarea id="complaint-text" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-get-ai-question">Analyze with AI</button>
+                </form>
+
+                <form id="complaint-form-step-2" class="hidden">
+                    <div class="ai-box">
+                        <div class="ai-badge">AI Question</div>
+                        <p id="ai-question-display"></p>
+                    </div>
+                    <div class="input-group">
+                        <label>Your Answer</label>
+                        <textarea id="ai-answer" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-submit-final">Submit Complaint</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- My Complaints Page -->
+        <section id="my-complaints-page" class="page hidden">
+            <div class="dashboard-header">
+                <h2>My Complaints</h2>
+                <button id="btn-new-complaint" class="btn-primary">+ New Complaint</button>
+            </div>
+            <div id="user-complaints-list" class="complaints-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard-page" class="page hidden">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div id="admin-complaints-list" class="complaints-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

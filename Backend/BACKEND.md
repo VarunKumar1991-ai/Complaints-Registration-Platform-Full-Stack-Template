@@ -116,3 +116,10 @@ Node.js and Express.js REST API server. Connected to Supabase as the database. D
 - The cookie must not be HttpOnly, not Secure, and not SameSite Strict (kept this way for easier local testing)
 - Admin routes additionally check that the user's role is admin
 - If a user tries to register with an email that already exists, return a clear error message
+
+
+## SOME BASIC THINGS TO MENTAIN IN THE CODE
+1. Please keep the .env same. But I would like you to check if i have the dev and start script in package.json. Also "build" script (only if it is required).
+2. There should be .evn and .env.example in the backend folder.
+3. There should be .gitignore file in the backend folder. 
+
